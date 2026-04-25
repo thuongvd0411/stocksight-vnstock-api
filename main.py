@@ -5,7 +5,7 @@ import pandas as pd
 import json
 
 # Import vnstock
-from vnstock import stock_historical_data, financial_ratio, stock_evaluation
+from vnstock import stock_historical_data, financial_ratio, general_rating
 
 app = FastAPI(
     title="StockSight Data API (Vnstock)",
@@ -107,7 +107,7 @@ def get_stock_evaluation(ticker: str):
     Lấy đánh giá định giá tổng quan cổ phiếu
     """
     try:
-        df = stock_evaluation(symbol=ticker.upper())
+        df = general_rating(symbol=ticker.upper())
         if df is None or df.empty:
              return {"ticker": ticker.upper(), "data": {}}
              
